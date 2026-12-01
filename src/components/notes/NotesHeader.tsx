@@ -1,5 +1,6 @@
 import { Network, PlusIcon, StickyNoteIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import githubIcon from "@/assets/github_icon.svg";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { NodeTypesSettings } from "@/components/settings/NodeTypesSettings";
 import { NotesSearchBar } from "@/components/notes/NotesSearchBar";
 import { SettingsDialog } from "@/components/settings/SettingsDialog";
@@ -48,6 +49,19 @@ function NotesHeader() {
           <NodeTypesSettings />
         </div>
         <SettingsDialog />
+        <a
+          href="https://github.com/ashiqsultan/notes_graph"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="View source on GitHub"
+          className={buttonVariants({
+            variant: "outline",
+            size: "icon-lg",
+            className: "size-11 shrink-0",
+          })}
+        >
+          <img src={githubIcon} alt="" className="size-5" />
+        </a>
       </div>
     </header>
   );
