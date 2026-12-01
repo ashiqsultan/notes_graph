@@ -1,75 +1,27 @@
-# React + TypeScript + Vite
+# Notes Graph
+A Private Local first note taking app like Obsidian that uses an embedded Graph database **[RelateDB](https://relatedb.ai)** and a Decision model [Open-jev](https://huggingface.co/onnx-community/kev-0.6b-ONNX) for classifying node types
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Live Demo](demoimg.png)](https://notesgraph.netlify.app/)
 
-Currently, two official plugins are available:
+[Try the app](https://notesgraph.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What it does
 
-## Expanding the ESLint configuration
+Write Notes
+On save Decision Model maps entities in notes to Node Types
+Saves them to RelateDB running as WASM in your browser
+Run any Cypher Query on the RelateDb
+Run predefined Cypher queries by clicking Node types or Full Text Search on the graph db.
+Create & Update Node Types and descriptions for better classification
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How to setup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Prerequisite: Node.js and npm or pnpm installed in your system
+- Clone the repo
+- Run `pnpm install` or `npm install`
+- Run `pnpm run dev` or `npm run dev`
+- Open `http://localhost:5173` in your browser
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+On initial load it will download the decision model some 300mb once its downloaded you should see the app with some seeded data for demo which you can remove from the settings dialog.
