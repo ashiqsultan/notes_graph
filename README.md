@@ -1,11 +1,10 @@
+[![Private Notes app with Knowledge Graph](demoimg.png)](https://notesgraph.netlify.app/)
+
 # Notes Graph
+
 A Private Local first note taking app like Obsidian that uses an embedded Graph database **[RelateDB](https://relatedb.ai)** and a Decision model [Open-jev](https://huggingface.co/onnx-community/kev-0.6b-ONNX) for classifying node types
 
-[![Live Demo](demoimg.png)](https://notesgraph.netlify.app/)
-
 [Try the app](https://notesgraph.netlify.app/)
-
-
 
 ## What it does
 
