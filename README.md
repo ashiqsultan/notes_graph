@@ -24,3 +24,5 @@ Create & Update Node Types and descriptions for better classification
 - Open `http://localhost:5173` in your browser
 
 On initial load it will download the decision model some 300mb once its downloaded you should see the app with some seeded data for demo which you can remove from the settings dialog.
+
+- **Run Cypher query on your notes**

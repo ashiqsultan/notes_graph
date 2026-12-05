@@ -22,6 +22,7 @@ interface GraphViewFullProps {
   running: boolean;
   error: string;
   typesVersion: number;
+  selectedType: string | null;
   queryText: string;
   searchText: string;
   onSearchChange: (value: string) => void;
@@ -40,6 +41,7 @@ function GraphViewFull({
   running,
   error,
   typesVersion,
+  selectedType,
   queryText,
   searchText,
   onSearchChange,
@@ -80,7 +82,11 @@ function GraphViewFull({
                 <SidebarShowAllButton onClick={onShowAll} disabled={running} />
                 <AllNodesList onSelectType={onSelectType} typesVersion={typesVersion} />
               </div>
-              <NodeItemsList nodes={listableNodes} onSelectNode={selectNode} />
+              <NodeItemsList
+                nodes={listableNodes}
+                selectedType={selectedType}
+                onSelectNode={selectNode}
+              />
             </div>
             <GraphResultsTabs graph={graph} rows={rows} onSelectNode={selectNode} />
           </div>

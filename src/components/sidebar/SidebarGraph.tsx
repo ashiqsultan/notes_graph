@@ -26,6 +26,7 @@ function SidebarGraph() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
   const [typesVersion, setTypesVersion] = useState(0);
+  const [selectedType, setSelectedType] = useState<string | null>(null);
   const [queryText, setQueryText] = useState("");
   const searchText = useNotesStore((state) => state.searchText);
   const setSearchText = useNotesStore((state) => state.setSearchText);
@@ -35,7 +36,11 @@ function SidebarGraph() {
   const setExpanded = useNotesStore((state) => state.setGraphExpanded);
   useGraphSearch(runSearch, showAllAfterBlankSearch);
 
-  async function runStatement(statement: string): Promise<unknown[]> {
+  async function runStatement(
+    statement: string,
+    type: string | null = null
+  ): Promise<unknown[]> {
+    setSelectedType(type);
     setQueryText(statement);
     setRunning(true);
     setError("");
@@ -77,7 +82,7 @@ function SidebarGraph() {
   }
 
   function showType(type: string) {
-    void runStatement(nodesOfTypeQuery(type));
+    void runStatement(nodesOfTypeQuery(type), type);
   }
 
   function runQuery(query: string) {
@@ -115,7 +120,11 @@ function SidebarGraph() {
     <div className="flex flex-col gap-2 p-2">
       {controls}
       <SidebarGraphCanvas graph={graph} className="mt-2" onSelectNode={selectNode} />
-      <NodeItemsList nodes={listableNodes} onSelectNode={selectNode} />
+      <NodeItemsList
+        nodes={listableNodes}
+        selectedType={selectedType}
+        onSelectNode={selectNode}
+      />
       <GraphViewFull
         open={expanded}
         onOpenChange={setExpanded}
@@ -124,6 +133,7 @@ function SidebarGraph() {
         running={running}
         error={error}
         typesVersion={typesVersion}
+        selectedType={selectedType}
         queryText={queryText}
         searchText={searchText}
         onSearchChange={setSearchText}

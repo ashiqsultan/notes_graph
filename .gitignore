@@ -23,3 +23,5 @@ public/relate
 *.njsproj
 *.sln
 *.sw?
+
+blog.md

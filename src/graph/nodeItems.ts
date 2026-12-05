@@ -22,6 +22,15 @@ function isListableNode(node: RelateNode): boolean {
   return node.labels.some((label) => LISTABLE_LABELS.includes(label));
 }
 
+/** Puts the selected node type first, then every other node, each group sorted by name. */
+export function orderNodeItems(nodes: RelateNode[], selectedType: string | null): RelateNode[] {
+  if (!selectedType) return nodes;
+  const typeRank = (node: RelateNode) => (nodeType(node) === selectedType ? 0 : 1);
+  return [...nodes].sort(
+    (a, b) => typeRank(a) - typeRank(b) || nodeName(a).localeCompare(nodeName(b))
+  );
+}
+
 /** Returns the name shown for a node item, falling back to its id. */
 export function nodeName(node: RelateNode): string {
   const name = node.properties.name;
